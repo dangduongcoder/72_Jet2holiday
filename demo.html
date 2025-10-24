@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Thực Chiến - API Tester</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        header h1 {
+            margin: 0;
+            color: #1a73e8;
+        }
+        .api-key-section {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+        }
+        .api-key-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .api-key-section input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Quan trọng */
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            background: #fafafa;
+        }
+        .tab-link {
+            padding: 14px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: #555;
+        }
+        .tab-link.active {
+            color: #1a73e8;
+            border-bottom-color: #1a73e8;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #185abc;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #output-section {
+            padding: 20px;
+            margin-top: -1px; /* Nối liền với tab content */
+            border-top: 1px solid #eee;
+            background: #fdfdfd;
+        }
+        #output-section h2 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        #loader {
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            color: #1a73e8;
+            padding: 20px;
+        }
+        #results-ui {
+            margin-bottom: 20px;
+        }
+        #results-ui img,
+        #results-ui audio {
+            max-width: 100%;
+            border-radius: 4px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+        #results-ui audio {
+            width: 100%;
+        }
+        #results-ui .text-content {
+            background: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        #results-json {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error {
+            color: #d93025;
+            font-weight: 600;
+        }
+        .clear-btn {
+            background-color: #e6e6e6;
+            color: #333;
+            margin-top: 10px;
+            font-size: 12px;
+            padding: 5px 10px;
+            font-weight: 500;
+        }
+        .clear-btn:hover {
+            background-color: #dcdcdc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>AI Thực Chiến - API Tester</h1>
+        </header>
+
+        <section class="api-key-section">
+            <label for="api-key">API Key</label>
+            <input type="password" id="api-key" placeholder="Nhập API Key của bạn (ví dụ: sk-123... hoặc b1ba...)">
+        </section>
+
+        <nav class="tabs">
+            <div class="tab-link active" onclick="openTab(event, 'chat')">Chat Completions</div>
+            <div class="tab-link" onclick="openTab(event, 'img-openai')">Image (OpenAI)</div>
+            <div class="tab-link" onclick="openTab(event, 'img-chat')">Image (Chat)</div>
+            <div class="tab-link" onclick="openTab(event, 'img-gemini')">Image (Gemini)</div>
+            <div class="tab-link" onclick="openTab(event, 'tts')">Text-to-Speech</div>
+            <div class="tab-link" onclick="openTab(event, 'key-info')">Key Info</div>
+        </nav>
+
+        <div id="chat" class="tab-content active">
+            <form id="form-chat" class="form-grid">
+                <div class="form-group">
+                    <label for="chat-model">Model</label>
+                    <input id="chat-model" type="text" value="gemini-2.5-pro">
+                </div>
+                <div class="form-group">
+                    <label for="chat-system">System Prompt</label>
+                    <textarea id="chat-system">Bạn là một trợ lý ảo</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="chat-user">User Prompt</label>
+                    <textarea id="chat-user">Hãy viết một câu giới thiệu về Việt Nam.</textarea>
+                </div>
+                <button type="submit">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+
+        <div id="img-openai" class="tab-content">
+            <form id="form-img-openai" class="form-grid">
+                <div class="form-group">
+                    <label for="img-openai-model">Model</label>
+                    <input id="img-openai-model" type="text" value="imagen-4">
+                </div>
+                <div class="form-group">
+                    <label for="img-openai-prompt">Prompt</label>
+                    <textarea id="img-openai-prompt">a digital render of a massive skyscraper, modern, grand, epic with a beautiful sunset in the background</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="img-openai-n">Number (n)</label>
+                    <input id="img-openai-n" type="number" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="img-openai-aspect">Aspect Ratio</label>
+                    <select id="img-openai-aspect">
+                        <option value="1:1" selected>1:1 (Square)</option>
+                        <option value="16:9">16:9 (Landscape)</option>
+                        <option value="9:16">9:16 (Portrait)</option>
+                    </select>
+                </div>
+                <button type="submit">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+
+        <div id="img-chat" class="tab-content">
+            <form id="form-img-chat" class="form-grid">
+                <div class="form-group">
+                    <label for="img-chat-model">Model</label>
+                    <input id="img-chat-model" type="text" value="gemini-2.5-flash-image-preview">
+                </div>
+                <div class="form-group">
+                    <label for="img-chat-prompt">Prompt</label>
+                    <textarea id="img-chat-prompt">A breathtaking scene where a majestic waterfall cascades down rugged cliffs, shimmering like silver threads under the warm sunlight.</textarea>
+                </div>
+                <button type="submit">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+
+        <div id="img-gemini" class="tab-content">
+            <form id="form-img-gemini" class="form-grid">
+                <div class="form-group">
+                    <label for="img-gemini-model">Model</label>
+                    <input id="img-gemini-model" type="text" value="gemini-2.5-flash-image-preview">
+                </div>
+                <div class="form-group">
+                    <label for="img-gemini-prompt">Prompt</label>
+                    <textarea id="img-gemini-prompt">A photorealistic close-up portrait of an elderly Japanese ceramicist with deep, sun-etched wrinkles and a warm, knowing smile.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="img-gemini-aspect">Aspect Ratio</label>
+                    <select id="img-gemini-aspect">
+                        <option value="1:1">1:1 (Square)</option>
+                        <option value="16:9">16:9 (Landscape)</option>
+                        <option value="9:16" selected>9:16 (Portrait)</option>
+                    </select>
+                </div>
+                <button type="submit">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+
+        <div id="tts" class="tab-content">
+            <form id="form-tts" class="form-grid">
+                <div class="form-group">
+                    <label for="tts-model">Model</label>
+                    <input id="tts-model" type="text" value="gemini-2.5-flash-preview-tts">
+                </div>
+                <div class="form-group">
+                    <label for="tts-voice">Voice</label>
+                    <input id="tts-voice" type="text" value="Zephyr">
+                </div>
+                <div class="form-group">
+                    <label for="tts-input">Input Text</label>
+                    <textarea id="tts-input">Xin chào, đây là một thử nghiệm chuyển văn bản thành giọng nói qua AI Thực Chiến gateway.</textarea>
+                </div>
+                <button type="submit">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+
+        <div id="key-info" class="tab-content">
+            <form id="form-key-info" class="form-grid">
+                <p>Nhấn nút bên dưới để kiểm tra thông tin Key (chi tiêu, giới hạn, v.v.).</p>
+                <button type="submit">Kiểm Tra Thông Tin Key</button>
+            </form>
+        </div>
+
+        <section id="output-section">
+            <h2>Kết Quả</h2>
+            <div id="loader">Đang tải...</div>
+            <div id="results-ui"></div>
+            <pre id="results-json"></pre>
+            <button id="clear-btn" class="clear-btn" onclick="clearOutput()">Xóa Kết Quả</button>
+        </section>
+    </div>
+
+    <script>
+        const API_BASE_URL = "https://api.thucchien.ai";
+        const apiKeyInput = document.getElementById('api-key');
+        const loader = document.getElementById('loader');
+        const resultsUI = document.getElementById('results-ui');
+        const resultsJSON = document.getElementById('results-json');
+
+        // --- Tab Logic ---
+        function openTab(event, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            event.currentTarget.className += " active";
+            clearOutput(); // Xóa kết quả khi chuyển tab
+        }
+        
+        // Mở tab đầu tiên
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector('.tab-link.active').click();
+        });
+
+        // --- API Call Helpers ---
+        function getApiKey() {
+            const key = apiKeyInput.value.trim();
+            if (!key) {
+                alert("Vui lòng nhập API Key!");
+                return null;
+            }
+            return key;
+        }
+
+        function showLoading(isLoading) {
+            loader.style.display = isLoading ? "block" : "none";
+            document.querySelectorAll('button[type="submit"]').forEach(b => b.disabled = isLoading);
+        }
+
+        function clearOutput() {
+            resultsUI.innerHTML = "";
+            resultsJSON.textContent = "";
+        }
+
+        function showResult(data, uiElement = null) {
+            if (uiElement) {
+                resultsUI.innerHTML = ""; // Xóa UI cũ
+                resultsUI.appendChild(uiElement);
+            }
+            resultsJSON.textContent = JSON.stringify(data, null, 2);
+        }
+        
+        function showError(error) {
+            resultsUI.innerHTML = `<p class="error">Lỗi: ${error.message}</p>`;
+            resultsJSON.textContent = error.details ? JSON.stringify(error.details, null, 2) : "Không có chi tiết.";
+        }
+        
+        async function handleApiCall(url, method, headers, body = null) {
+            showLoading(true);
+            clearOutput();
+            try {
+                const options = {
+                    method: method,
+                    headers: headers,
+                };
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(url, options);
+                
+                // Xử lý riêng cho TTS (trả về file audio)
+                if (url.includes("/audio/speech")) {
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const audioUrl = URL.createObjectURL(blob);
+                        const audio = document.createElement('audio');
+                        audio.controls = true;
+                        audio.src = audioUrl;
+                        
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = audioUrl;
+                        downloadLink.download = "generated_audio.mp3";
+                        downloadLink.textContent = "Tải file âm thanh";
+                        downloadLink.style.display = "block";
+                        downloadLink.style.marginTop = "10px";
+
+                        resultsUI.appendChild(audio);
+                        resultsUI.appendChild(downloadLink);
+                        resultsJSON.textContent = JSON.stringify({
+                            status: response.status,
+                            contentType: response.headers.get("content-type"),
+                            message: "Response body contains the audio file."
+                        }, null, 2);
+                    } else {
+                        const errorData = await response.json();
+                        throw { message: "Lỗi khi tạo âm thanh", details: errorData };
+                    }
+                    return; // Kết thúc sớm cho TTS
+                }
+
+                // Xử lý cho các API JSON khác
+                const data = await response.json();
+                if (!response.ok) {
+                    throw { message: data.error?.message || "Yêu cầu thất bại", details: data };
+                }
+                
+                // Hiển thị kết quả đặc thù (text, image)
+                let uiElement = null;
+                if (url.includes("/chat/completions")) {
+                    if (data.choices[0].message.content) {
+                        // Chat text
+                        uiElement = document.createElement('div');
+                        uiElement.className = 'text-content';
+                        uiElement.textContent = data.choices[0].message.content;
+                    } else if (data.choices[0].message.images) {
+                        // Image (Chat)
+                        const dataUrl = data.choices[0].message.images[0].image_url.url;
+                        uiElement = document.createElement('img');
+                        uiElement.src = dataUrl; // Đã là data URL
+                    }
+                } else if (url.includes("/images/generations")) {
+                    // Image (OpenAI)
+                    const b64Json = data.data[0].b64_json;
+                    uiElement = document.createElement('img');
+                    uiElement.src = `data:image/png;base64,${b64Json}`; // Phải thêm tiền tố
+                } else if (url.includes(":generateContent")) {
+                    // Image (Gemini)
+                    const b64Data = data.candidates[0].content.parts[0].inlineData.data;
+                    uiElement = document.createElement('img');
+                    uiElement.src = `data:image/png;base64,${b64Data}`; // Phải thêm tiền tố
+                }
+
+                showResult(data, uiElement);
+
+            } catch (error) {
+                console.error("Lỗi API:", error);
+                showError(error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // --- Event Listeners cho từng Form ---
+
+        // 1. Chat Completions
+        document.getElementById('form-chat').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const body = {
+                model: document.getElementById('chat-model').value,
+                messages: [
+                    { role: "system", content: document.getElementById('chat-system').value },
+                    { role: "user", content: document.getElementById('chat-user').value }
+                ]
+            };
+            const headers = {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            };
+            handleApiCall(`${API_BASE_URL}/chat/completions`, 'POST', headers, body);
+        });
+
+        // 2. Image (OpenAI)
+        document.getElementById('form-img-openai').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const body = {
+                model: document.getElementById('img-openai-model').value,
+                prompt: document.getElementById('img-openai-prompt').value,
+                n: parseInt(document.getElementById('img-openai-n').value, 10),
+                aspect_ratio: document.getElementById('img-openai-aspect').value
+            };
+            const headers = {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            };
+            handleApiCall(`${API_BASE_URL}/images/generations`, 'POST', headers, body);
+        });
+
+        // 3. Image (Chat)
+        document.getElementById('form-img-chat').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const body = {
+                model: document.getElementById('img-chat-model').value,
+                messages: [
+                    { role: "user", content: document.getElementById('img-chat-prompt').value }
+                ],
+                modalities: ["image"]
+            };
+            const headers = {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            };
+            handleApiCall(`${API_BASE_URL}/chat/completions`, 'POST', headers, body);
+        });
+        
+        // 4. Image (Gemini)
+        document.getElementById('form-img-gemini').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const modelName = document.getElementById('img-gemini-model').value;
+            const url = `${API_BASE_URL}/gemini/v1beta/models/${modelName}:generateContent`;
+            
+            const body = {
+                contents: [{
+                    parts: [
+                        { text: document.getElementById('img-gemini-prompt').value }
+                    ]
+                }],
+                generationConfig: {
+                    imageConfig: {
+                        aspectRatio: document.getElementById('img-gemini-aspect').value
+                    }
+                }
+            };
+            
+            // !! Chú ý: Header khác !!
+            const headers = {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey 
+            };
+            handleApiCall(url, 'POST', headers, body);
+        });
+        
+        // 5. Text-to-Speech (TTS)
+        document.getElementById('form-tts').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const body = {
+                model: document.getElementById('tts-model').value,
+                input: document.getElementById('tts-input').value,
+                voice: document.getElementById('tts-voice').value
+            };
+            const headers = {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            };
+            // Hàm handleApiCall có logic đặc biệt cho URL này
+            handleApiCall(`${API_BASE_URL}/audio/speech`, 'POST', headers, body);
+        });
+
+        // 6. Key Info
+        document.getElementById('form-key-info').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const headers = {
+                "Accept": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            };
+            handleApiCall(`${API_BASE_URL}/key/info`, 'GET', headers, null);
+        });
+
+    </script>
+</body>
+</html>

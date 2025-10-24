@@ -1,0 +1,302 @@
+<div class="financialhighlights aem-GridColumn aem-GridColumn--default--12">
+
+<div class="quarter-item showed" data-quarter="q1">
+    <h3 class="title">3M25 Financial Highlights</h3>
+    <div class="table">
+        <table>
+<tbody><tr><th width="65">Balance sheet (VND Bn)</th>
+<th>1Q24</th>
+<th>2Q24</th>
+<th>3Q24</th>
+<th>4Q24</th>
+<th style="background: rgb(254,242,241);">1Q25</th>
+<th>3M24</th>
+<th width="57" style="background: rgb(254,242,241);">3M25</th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>3M25 vs 3M24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 4Q24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 1Q24</i></th>
+</tr><tr><td>Total assets</td>
+<td>885,653</td>
+<td>908,307</td>
+<td>927,053</td>
+<td>978,799</td>
+<td>989,216</td>
+<td>885,653</td>
+<td>989,216</td>
+<td><i>11.7%</i></td>
+<td><i>1.1%</i></td>
+<td><i>11.7%</i></td>
+</tr><tr><td>Deposits from customers</td>
+<td>467,589</td>
+<td>495,977</td>
+<td>514,467</td>
+<td>564,536</td>
+<td>569,855</td>
+<td>467,589</td>
+<td>569,855</td>
+<td><i>21.9%</i></td>
+<td><i>0.9%</i></td>
+<td><i>21.9%</i></td>
+</tr><tr><td>Credit growth<sup>1</sup></td>
+<td>6.4%</td>
+<td>11.6%</td>
+<td>17.4%</td>
+<td>20.8%</td>
+<td>3.8%</td>
+<td>6.4%</td>
+<td>3.8%</td>
+<td><i>-253 bps</i></td>
+<td><i>-1,701 bps</i></td>
+<td><i>-253 bps</i></td>
+</tr><tr><td>CASA</td>
+<td>41.7%</td>
+<td>39.2%</td>
+<td>38.9%</td>
+<td>40.8%</td>
+<td>39.4%</td>
+<td>41.7%</td>
+<td>39.4%</td>
+<td><i>-226 bps</i></td>
+<td><i>-139 bps</i></td>
+<td><i>-226 bps</i></td>
+</tr><tr><td>NPL</td>
+<td>1.17%</td>
+<td>1.28%</td>
+<td>1.35%</td>
+<td>1.17%</td>
+<td>1.23%</td>
+<td>1.2%</td>
+<td>1.2%</td>
+<td><i>+6 bps</i></td>
+<td><i>+6 bps</i></td>
+<td><i>+6 bps</i></td>
+</tr><tr><td>Credit costs (LTM)</td>
+<td>0.9%</td>
+<td>1.1%</td>
+<td>1.0%</td>
+<td>0.8%</td>
+<td>0.7%</td>
+<td>0.9%</td>
+<td>0.7%</td>
+<td><i>-26 bps</i></td>
+<td><i>-11 bps</i></td>
+<td><i>-26 bps</i></td>
+</tr><tr><td>Coverage ratio</td>
+<td>105.9%</td>
+<td>101.0%</td>
+<td>103.4%</td>
+<td>113.8%</td>
+<td>111.4%</td>
+<td>105.9%</td>
+<td>111.4%</td>
+<td><i>+550 bps</i></td>
+<td><i>-240 bps</i></td>
+<td><i>+550 bps</i></td>
+</tr><tr><th>Capital and liquidity</th>
+<th>1Q24</th>
+<th>2Q24</th>
+<th>3Q24</th>
+<th>4Q24</th>
+<th style="background: rgb(254,242,241);">1Q25</th>
+<th>3M24</th>
+<th width="57" style="background: rgb(254,242,241);">3M25</th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>3M25 vs 3M24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 4Q24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 1Q24</i></th>
+</tr><tr><td>Basel II CAR</td>
+<td>14.2%</td>
+<td>14.5%</td>
+<td>15.1%</td>
+<td>15.4%</td>
+<td>15.3%</td>
+<td>14.2%</td>
+<td>15.3%</td>
+<td><i>+114 bps</i></td>
+<td><i>-5 bps</i></td>
+<td><i>+114 bps</i></td>
+</tr><tr><td>Basel II Tier 1 ratio</td>
+<td>13.8%</td>
+<td>14.2%</td>
+<td>14.6%</td>
+<td>14.7%</td>
+<td>14.7%</td>
+<td>13.8%</td>
+<td>14.7%</td>
+<td><i>+92 bps</i></td>
+<td><i>-3 bps</i></td>
+<td><i>+92 bps</i></td>
+</tr><tr><td>Total Risk Weighted Assets</td>
+<td>986,115</td>
+<td>965,340</td>
+<td>978,341</td>
+<td>986,690</td>
+<td>1,028,886</td>
+<td>986,115</td>
+<td>1,028,886</td>
+<td><i>4.3%</i></td>
+<td><i>4.3%</i></td>
+<td><i>4.3%</i></td>
+</tr><tr><td>ST fundings to MLT loans<sup>2</sup></td>
+<td>25.1%</td>
+<td>24.2%</td>
+<td>24.2%</td>
+<td>26.5%</td>
+<td>27.1%</td>
+<td>25.1%</td>
+<td>27.1%</td>
+<td><i>+200 bps</i></td>
+<td><i>+60 bps</i></td>
+<td><i>+200 bps</i></td>
+</tr><tr><td>LDR<sup>2</sup></td>
+<td>78.5%</td>
+<td>79.6%</td>
+<td>82.2%</td>
+<td>77.1%</td>
+<td>80.1%</td>
+<td>78.5%</td>
+<td>80.1%</td>
+<td><i>+160 bps</i></td>
+<td><i>+300 bps</i></td>
+<td><i>+160 bps</i></td>
+</tr><tr><th>Profitability (VND Bn)</th>
+<th>1Q24</th>
+<th>2Q24</th>
+<th>3Q24</th>
+<th>4Q24</th>
+<th style="background: rgb(254,242,241);">1Q25</th>
+<th>3M24</th>
+<th width="57" style="background: rgb(254,242,241);">3M25</th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>3M25 vs 3M24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 4Q24</i></th>
+<th style="width: 50.0px;white-space: pre-wrap;"><i>1Q25 vs 1Q24</i></th>
+</tr><tr><td>Net interest income</td>
+<td>8,500</td>
+<td>9,478</td>
+<td>8,929</td>
+<td>8,602</td>
+<td>8,305</td>
+<td>8,500</td>
+<td>8,305</td>
+<td><i>-2.3%</i></td>
+<td><i>-3.4%</i></td>
+<td><i>-2.3%</i></td>
+</tr><tr><td>Non-interest income</td>
+<td>3,762</td>
+<td>3,942</td>
+<td>2,826</td>
+<td>953</td>
+<td>3,306</td>
+<td>3,762</td>
+<td>3,306</td>
+<td><i>-12.1%</i></td>
+<td><i>247.0%</i></td>
+<td><i>-12.1%</i></td>
+</tr><tr><td>Total operating income</td>
+<td>12,262</td>
+<td>13,420</td>
+<td>11,754</td>
+<td>9,555</td>
+<td>11,611</td>
+<td>12,262</td>
+<td>11,611</td>
+<td><i>-5.3%</i></td>
+<td><i>21.5%</i></td>
+<td><i>-5.3%</i></td>
+</tr><tr><td>Operating expenses</td>
+<td>(3,249)</td>
+<td>(3,949)</td>
+<td>(3,431)</td>
+<td>(4,741)</td>
+<td>(3,285)</td>
+<td>(3,249)</td>
+<td>(3,285)</td>
+<td><i>1.1%</i></td>
+<td><i>-30.7%</i></td>
+<td><i>1.1%</i></td>
+</tr><tr><td>Profit before tax</td>
+<td>7,802</td>
+<td>7,827</td>
+<td>7,214</td>
+<td>4,696</td>
+<td>7,236</td>
+<td>7,802</td>
+<td>7,236</td>
+<td><i>-7.2%</i></td>
+<td><i>54.1%</i></td>
+<td><i>-7.2%</i></td>
+</tr><tr><td>NFI/TOI<sup>3</sup></td>
+<td>23.0%</td>
+<td>23.3%</td>
+<td>21.9%</td>
+<td>24.8%</td>
+<td>22.0%</td>
+<td>23.0%</td>
+<td>22.0%</td>
+<td>-<i>103 bps</i></td>
+<td><i>-289 bps</i></td>
+<td><i>-103 bps</i></td>
+</tr><tr><td>CIR</td>
+<td>26.5%</td>
+<td>29.4%</td>
+<td>29.2%</td>
+<td>49.6%</td>
+<td>28.3%</td>
+<td>26.5%</td>
+<td>28.3%</td>
+<td><i>+179 bps</i></td>
+<td><i>-2,133 bps</i></td>
+<td><i>+179 bps</i></td>
+</tr><tr><td>ROA (LTM)</td>
+<td>2.5%</td>
+<td>2.6%</td>
+<td>2.6%</td>
+<td>2.4%</td>
+<td>2.3%</td>
+<td>2.5%</td>
+<td>2.3%</td>
+<td><i>-22 bps</i></td>
+<td><i>-10 bps</i></td>
+<td><i>-22 bps</i></td>
+</tr><tr><td>ROE (LTM)</td>
+<td>15.6%</td>
+<td>16.5%</td>
+<td>16.8%</td>
+<td>15.5%</td>
+<td>14.9%</td>
+<td>15.6%</td>
+<td>14.9%</td>
+<td><i>-75 bps</i></td>
+<td><i>-65 bps</i></td>
+<td><i>-75 bps</i></td>
+</tr><tr><td>NIM (LTM)</td>
+<td>4.1%</td>
+<td>4.3%</td>
+<td>4.3%</td>
+<td>4.2%</td>
+<td>4.0%</td>
+<td>4.1%</td>
+<td>4.0%</td>
+<td>-<i>9 bps</i></td>
+<td><i>-20 bps</i></td>
+<td><i>-9 bps</i></td>
+</tr><tr><td>Cost of funds</td>
+<td>3.4%</td>
+<td>3.2%</td>
+<td>3.4%</td>
+<td>3.4%</td>
+<td>3.4%</td>
+<td>3.4%</td>
+<td>3.5%</td>
+<td><i>+9 bps</i></td>
+<td><i>-2 bps</i></td>
+<td><i>+6 bps</i></td>
+</tr></tbody></table>
+
+    </div>
+    <div class="note">
+        <p>
+            Notes: : 1. Credit growth under SBV regulations; 2. Bank-only number; 3. NFI includes bond distribution and FX sales, TOI excludes recoveries
+        </p>
+    </div>
+</div>
+</div>
